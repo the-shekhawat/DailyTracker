@@ -1,0 +1,37 @@
+@import "tailwindcss";
+body { @apply bg-slate-50 text-slate-900; }
+input, select { @apply border border-slate-300 rounded-lg px-3 py-2 bg-white; }
+.btn { @apply bg-blue-950 text-white rounded-lg px-4 py-2 cursor-pointer; }
+.card { @apply bg-white border border-slate-200 rounded-xl p-4; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.card { @apply rounded-2xl shadow-sm; }
+.navlink { @apply flex flex-col md:flex-row items-center gap-1 md:gap-3 rounded-xl px-2 md:px-3 py-2 text-xs md:text-base cursor-pointer hover:bg-white/10 transition; }
+html.dark { color-scheme: dark; }
+html.dark body { @apply bg-slate-950 text-slate-100; }
+html.dark :is(.card, input, select, th.sticky) { @apply bg-slate-900 border-slate-700; }
+html.dark :is(h1, h2) { color: #e2e8f0; }
+body { background-image: radial-gradient(at 100% 0, #c7d2fe66, transparent 45%), radial-gradient(at 0 100%, #a7f3d055, transparent 40%); background-attachment: fixed; }
+html.dark body { background-image: radial-gradient(at 100% 0, #312e8166, transparent 45%); }
+.btn { @apply font-semibold bg-gradient-to-r from-blue-950 to-indigo-600 hover:brightness-125 transition; }
+:focus-visible { outline: 3px solid #a3d9a5; outline-offset: 2px; }
+.grow { transition: transform 1.5s ease; }
+.drop { opacity: 0; animation: fall 1s ease-in; }
+@keyframes fall { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(140px); } }
+.sway { transform-origin: 100px 120px; animation: sway 6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .drop, .sway { animation: none; } .grow { transition: none; } }
+/* Forest palette replaces the navy and indigo theme */
+@theme { --color-blue-950: #14432a; --color-indigo-400: #86b96b; --color-indigo-500: #4d8f4a; --color-indigo-600: #2f7a45; --color-indigo-700: #246039; --color-slate-50: #f4f9f0; }
+body { background-image: radial-gradient(at 100% 0, #bae6fd99, transparent 45%), radial-gradient(at 0 100%, #bbf7d099, transparent 45%); }
+html.dark body { background-image: radial-gradient(at 100% 0, #14532d66, transparent 45%); }
+.grow { transform-origin: 100px 165px; transition: transform 1.5s ease; }
+.sway { transform-origin: 100px 110px; animation: sway 6s ease-in-out infinite; }
+.drop { opacity: 0; animation: drop 1s ease-in forwards; }
+@keyframes sway { 50% { transform: rotate(2deg); } }
+@keyframes drop { 20% { opacity: 1; } to { opacity: 0; transform: translateY(125px); } }
+@media (prefers-reduced-motion: reduce) { .grow { transition: none; } .sway, .drop { animation: none; } }
+.petal { position: absolute; top: -50px; opacity: 0; animation: fall 2s ease-in forwards; }
+.toast { position: absolute; left: 50%; top: 30%; translate: -50%; width: min(90%, 320px); animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
+@keyframes fall { 10% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--drift), 100vh) rotate(360deg); } }
+@keyframes pop { from { scale: .4; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .petal { display: none; } .toast { animation: none; } }
